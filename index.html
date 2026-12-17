@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#101624" />
+    <meta name="description" content="Flip the Bird — a polished gravity-flipping arcade game. Tap, dodge, and beat your best score." />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="apple-touch-icon" href="/icon-180.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <title>Flip the Bird — Arcade</title>
+  </head>
+  <body>
+    <div class="intro-splash" id="intro-splash" role="status" aria-label="Flip the Bird, a game by S.G.">
+      <div class="intro-orbit" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="intro-content">
+        <img class="intro-logo" src="/logo.svg" alt="Flip the Bird" />
+        <div class="intro-credit"><span>A GAME BY</span><strong>S.G.</strong></div>
+        <div class="intro-loader" aria-hidden="true"><span></span></div>
+      </div>
+      <button class="intro-skip" id="intro-skip" type="button">Skip intro</button>
+    </div>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Flip the Bird home">
+          <img class="brand-icon" src="/icon.svg" alt="" />
+          <span>FLIP<span class="brand-accent"> THE BIRD</span></span>
+        </a>
+        <div class="top-stats" aria-label="Your stats">
+          <div class="top-stat"><span class="stat-icon">🏆</span><span><small>BEST</small><strong id="best-score">0</strong></span></div>
+          <div class="top-stat"><span class="stat-icon">🪙</span><span><small>COINS</small><strong id="coin-bank">0</strong></span></div>
+          <button class="icon-button sound-button" id="sound-toggle" type="button" aria-label="Toggle sound">♪</button>
+        </div>
+      </header>
+
+      <section class="game-layout" aria-label="Flip the Bird game">
+        <div class="game-column">
+          <div class="game-frame" id="game-frame">
+            <canvas id="game-canvas" width="360" height="640" aria-label="Game area. Tap or press Space to flip gravity." role="img"></canvas>
+            <div class="game-hud" aria-live="polite">
+              <div class="hud-pill"><span>LEVEL</span><strong id="level-value">01</strong></div>
+              <div class="hud-score" id="score-value">0</div>
+              <div class="hud-pill hud-coins"><span>RUN</span><strong>🪙 <b id="run-coins">0</b></strong></div>
+            </div>
+            <div class="challenge-progress" id="challenge-progress" hidden><span id="challenge-progress-label"></span><i><b id="challenge-progress-bar"></b></i></div>
+            <button class="pause-button" id="pause-button" type="button" aria-label="Pause game" hidden>Ⅱ</button>
+            <div class="overlay" id="game-overlay">
+              <section class="modal-card" aria-labelledby="modal-title">
+                <div class="eyebrow" id="modal-eyebrow">A tiny bird. A big adventure.</div>
+                <h1 id="modal-title">Flip the Bird</h1>
+                <p class="modal-copy" id="modal-copy">Tap to flip gravity. Slip through the gates and see how far you can fly.</p>
+                <div class="modal-best" id="modal-best"><span>PERSONAL BEST</span><strong id="modal-best-value">0</strong></div>
+                <button class="primary-button" id="play-button" type="button"><span>Start flying</span><span aria-hidden="true">↗</span></button>
+                <div class="modal-footnote" id="modal-footnote">Tap / click or press Space to flap</div>
+              </section>
+            </div>
+          </div>
+          <div class="under-game"><span><i class="status-dot"></i> READY FOR TAKEOFF</span><span>Made for quick breaks <b>·</b> Built for big scores</span></div>
+        </div>
+
+        <aside class="side-panel">
+          <div class="panel-heading"><div><span class="eyebrow">YOUR NEXT RUN</span><h2>Flight plan</h2></div><span class="panel-sparkle" aria-hidden="true">✳</span></div>
+          <p class="panel-copy">One tap changes everything. Keep your cool, read the gaps, and let gravity do the rest.</p>
+          <div class="divider"></div>
+          <label class="field-label" for="difficulty-select">FLIGHT MODE</label>
+          <select id="difficulty-select" class="mode-select">
+            <option value="easy">Easygoing</option>
+            <option value="classic" selected>Classic</option>
+            <option value="hard">High stakes</option>
+          </select>
+          <div class="mode-note" id="mode-note">The original challenge. Smooth pace, fair gaps.</div>
+          <div class="divider"></div>
+          <label class="field-label" for="challenge-select">LEVEL CHALLENGES</label>
+          <select id="challenge-select" class="mode-select" aria-describedby="challenge-note"></select>
+          <div class="mode-note" id="challenge-note"></div>
+          <button class="secondary-button" id="challenge-start" type="button">Start selected level <span aria-hidden="true">→</span></button>
+          <div class="divider"></div>
+          <div class="customization-heading"><div><span class="field-label">MAKE IT YOURS</span><strong>Bird skins</strong></div><span class="coin-balance">🪙 <b id="shop-coins">0</b></span></div>
+          <div class="skin-grid" id="skin-grid" aria-live="polite"></div>
+          <div class="divider"></div>
+          <div class="customization-heading"><div><span class="field-label">YOUR BIRD</span><strong>Photo avatar</strong></div><img id="avatar-preview" alt="Current bird avatar" hidden /></div>
+          <p class="avatar-copy">Use a picture from your device, or go back to the original bird anytime.</p>
+          <div class="avatar-actions">
+            <label class="secondary-button upload-button" for="avatar-upload">Choose image</label>
+            <input id="avatar-upload" type="file" accept="image/*" hidden />
+            <button class="text-button" id="avatar-remove" type="button" hidden>Remove photo</button>
+          </div>
+          <div class="tip-card"><span class="tip-icon" aria-hidden="true">✦</span><div><strong>Pro tip</strong><p>Short, steady taps are easier to control than frantic flapping.</p></div></div>
+          <div class="controls-list">
+            <div><kbd>SPACE</kbd><span>Flip gravity</span></div>
+            <div><kbd>ESC</kbd><span>Pause / resume</span></div>
+          </div>
+          <div class="panel-footer">Every flight is a fresh start.<br /><strong>Your best is always waiting.</strong></div>
+        </aside>
+      </section>
+      <footer class="page-footer"><span>FLIP THE BIRD <b>©</b> ARCADE EDITION</span><span>Stay light. Fly right.</span></footer>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

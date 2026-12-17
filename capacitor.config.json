@@ -1,0 +1,8 @@
+{
+  "appId": "com.flipthebird.arcade",
+  "appName": "Flip the Bird",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  }
+}
